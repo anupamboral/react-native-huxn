@@ -1,7 +1,9 @@
 import React from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import ColorPicker from "../components/ColorPicker";
+import TodoList from "../components/todoList";
+import DataFetching from "../components/DataFectching";
+// import ColorPicker from "../components/ColorPicker";
 // import WeatherApp from "../components/Weather";
 // import ToggleButton from "../components/ToggleButton";
 // import SharingState from "../components/SharingState";
@@ -98,7 +100,9 @@ const Index = () => {
         {/* <SharingState/> */}
         {/* <ToggleButton/> */}
         {/* <WeatherApp/> */}
-        <ColorPicker/>
+        {/* <ColorPicker/> */}
+        {/* <TodoList/> */}
+        <DataFetching/>
       </View>
     </SafeAreaView>
   );
