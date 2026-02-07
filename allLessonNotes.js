@@ -1528,5 +1528,767 @@ export default TodoList;
 //* useEffect Data fetching example 1:- see DataFetching.tsx
 //* like below:-
 /*
+import { useEffect, useState } from "react";
+import { FlatList, Text, View } from "react-native";
+
+interface DataProps {
+  id: number;
+  title: string;
+  body: string;
+}
+
+const DataFetching = () => {
+  const [data, setData] = useState([]);
+  //* using useEffect with empty dependency array to call it only on first mount
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await fetch(
+        "https://jsonplaceholder.typicode.com/todos",
+      );
+      const result = await response.json();
+      setData(result);
+      // console.log(result);
+    };
+
+    try {
+      fetchData();
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
+  return (
+    <View>
+      {data.length ? (
+        <FlatList
+          data={data}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={({ item }: { item: DataProps }) => (
+            <View>
+              <Text>{item.id}</Text>
+              <Text>{item.title}</Text>
+            </View>
+          )}
+        />
+      ) : (
+        <Text>Loading...</Text>
+      )}
+    </View>
+  );
+};
+
+export default DataFetching;
 
 */
+//* then imported in index.tsx and rendered it on the ui.
+
+//* useEffect Data fetching example 2:- see SeaFoodMeals.tsx
+//* (as the api was not working used another of basket ball players) like below:-
+/*
+import { useEffect, useState } from "react";
+import { FlatList, Image, StyleSheet, Text, View } from "react-native";
+
+const SeafoodMeals = () => {
+  const [meals, setMeals] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchMeals = async () => {
+      try {
+        const response = await fetch(
+          "https://api.worldnewsapi.com/top-news?source-country=us&language=en&api-key=78ba0a3f03364ea5bf69bbaf0c915098",
+        );
+        // console.log(response)
+        const data = await response.json();
+      
+        setMeals(data.top_news[0].news);
+      } catch (err: any) {
+        console.log(err.message);
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchMeals();
+  }, []);
+
+  if (loading) {
+    return <Text style={styles.text}>Loading...</Text>;
+  }
+
+  if (error) {
+    return <Text style={styles.text}>Error: {error}</Text>;
+  }
+
+  return (
+    <View>
+      <FlatList
+        data={meals}
+        keyExtractor={(item: any) => item.idMeal}
+        renderItem={({ item }) => (
+          <View style={styles.item}>
+            <Image source={{ uri: item.image }} style={styles.image} />
+            <Text style={styles.title}>{item.author}</Text>
+          </View>
+        )}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  item: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 16,
+    backgroundColor: "#fff",
+    padding: 12,
+    borderRadius: 8,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  image: {
+    width: 80,
+    height: 80,
+    borderRadius: 8,
+    marginRight: 12,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#333",
+  },
+  text: {
+    textAlign: "center",
+    marginTop: 20,
+    fontSize: 18,
+  },
+});
+
+export default SeafoodMeals;
+
+*/
+//* then imported in index.tsx and rendered it on the ui.
+
+//* useEffect Data fetching(challenge) example 2:- see SeaFoodMeals.tsx
+/*
+import { useEffect, useState } from "react";
+import { FlatList, Image, StyleSheet, Text, View } from "react-native";
+
+const SeafoodMeals = () => {
+  const [meals, setMeals] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchMeals = async () => {
+      try {
+        const response = await fetch(
+          "https://api.worldnewsapi.com/top-news?source-country=us&language=en&api-key=78ba0a3f03364ea5bf69bbaf0c915098",
+        );
+        // console.log(response)
+        const data = await response.json();
+      
+        setMeals(data.top_news[0].news);
+      } catch (err: any) {
+        console.log(err.message);
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchMeals();
+  }, []);
+
+  if (loading) {
+    return <Text style={styles.text}>Loading...</Text>;
+  }
+
+  if (error) {
+    return <Text style={styles.text}>Error: {error}</Text>;
+  }
+
+  return (
+    <View>
+      <FlatList
+        data={meals}
+        keyExtractor={(item: any) => item.idMeal}
+        renderItem={({ item }) => (
+          <View style={styles.item}>
+            <Image source={{ uri: item.image }} style={styles.image} />
+            <Text style={styles.title}>{item.author}</Text>
+          </View>
+        )}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  item: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 16,
+    backgroundColor: "#fff",
+    padding: 12,
+    borderRadius: 8,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  image: {
+    width: 80,
+    height: 80,
+    borderRadius: 8,
+    marginRight: 12,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#333",
+  },
+  text: {
+    textAlign: "center",
+    marginTop: 20,
+    fontSize: 18,
+  },
+});
+
+export default SeafoodMeals;
+
+*/
+//* then imported in index.tsx and rendered it on the ui.
+
+//* useEffect Data fetching(challenge) example :- see RandomUser.tsx (rendering random user cards) like below:-
+/*
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { FlatList, Image, StyleSheet, Text, View } from "react-native";
+
+const RandomUserComponent = () => {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const response = await axios.get(
+          "https://randomuser.me/api/?results=10",
+        );
+        // console.log(response.data)
+        setUsers(response.data.results);
+      } catch (err: any) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUsers();
+  }, []);
+
+  if (loading) {
+    return <Text style={styles.loadingText}>Loading...</Text>;
+  }
+
+  if (error) {
+    return <Text style={styles.errorText}>Error: {error}</Text>;
+  }
+
+  const renderItem = ({ item }: any) => (
+    <View style={styles.itemContainer}>
+      <Image source={{ uri: item.picture.thumbnail }} style={styles.avatar} />
+      <View style={styles.infoContainer}>
+        <Text
+          style={styles.name}
+        >{`${item.name.first} ${item.name.last}`}</Text>
+        <Text style={styles.email}>{item.email}</Text>
+      </View>
+    </View>
+  );
+
+  return (
+    <FlatList
+      data={users}
+      renderItem={renderItem}
+      keyExtractor={(item: any) => item.login.uuid}
+    />
+  );
+};
+
+const styles = StyleSheet.create({
+  itemContainer: {
+    flexDirection: "row",
+    padding: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "#ddd",
+    alignItems: "center",
+  },
+  avatar: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    marginRight: 10,
+  },
+  infoContainer: {
+    flex: 1,
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  email: {
+    fontSize: 14,
+    color: "#666",
+  },
+  loadingText: {
+    textAlign: "center",
+    marginTop: 20,
+  },
+  errorText: {
+    textAlign: "center",
+    marginTop: 20,
+    color: "red",
+  },
+});
+
+export default RandomUserComponent;
+
+*/
+//* then imported in index.tsx and rendered it on the ui.
+
+
+//! useReducer() hook
+//* useReducer() is a hook that is similar to useState,but it is designed for more complex state objects or state transition that involves multiple sub-values,It allows you to manage state in a functional , immutable way. this hook takes two parameters/arguments first is reducer function ,it tells the compiler how we are going to change our state and second is the initial state.
+//* steps example:-
+
+ // The useReducer Hook is the alternative to useState Hook.
+// If you find yourself keeping track of multiple pieces of state that rely on complex logic, useReducer may be useful.
+
+// The useReducer Hook returns the current (state) and a (dispatch) method.
+
+// State as the name suggest will be the "state" of your component.
+// dispatch will allow you to change that state, Think of it is like [val, setVal]
+
+// useReducer accepts two parameters (reducer, initialState)
+
+// The reducer function contains your custom state logic
+//  The initialState can be a simple value but generally will contain an object.
+
+// 1 👇
+// import { useReducer } from "react";
+
+// const Counter = () => {
+   // 2 👇
+//   const [state, dispatch] = useReducer(reducer, initialState);
+
+//   return (
+//     <div>
+//       {/*  6 👇 */}
+//       <button onClick={() => dispatch({ type: "increment" })}>+</button>
+//       <button onClick={() => dispatch({ type: "decrement" })}>-</button>
+//       <button onClick={() => dispatch({ type: "reset" })}>Reset</button>
+//       <h1>{state.count}</h1>
+//     </div>
+//   );
+// };
+
+ // 3 👇
+// const initialState = { count: 0 };
+
+ // 4 👇
+// const reducer = (state, action) => {
+   // 5 👇
+//   switch (action.type) {
+//     case "increment":
+//       return {
+//         ...state,
+//         count: state.count + 1,
+//       };
+//     case "decrement":
+//       return {
+//         ...state,
+//         count: state.count - 1,
+//       };
+//     case "reset":
+//       return {
+//         ...state,
+//         count: 0,
+//       };
+//     default:
+//       return state;
+//   }
+// };
+// ----------------------------------
+
+//* example 1 : see counter.tsx in component folder like below:-
+/*  import React, { useReducer } from "react";
+import { View, Text, Button, StyleSheet } from "react-native";
+
+interface State {
+  count: number;
+}
+
+type Action = { type: "increment" } | { type: "decrement" };
+
+const initialState: State = { count: 0 };
+
+function reducer(state: State, action: Action): State {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+    case "decrement":
+      return { count: state.count - 1 };
+    default:
+      throw new Error("Unhandled action type");
+  }
+}
+
+const Counter: React.FC = () => {
+  const [state, dispatch] = useReducer(reducer, initialState);
+
+  return (
+    <View>
+      <Text>Count: {state.count}</Text>
+      <Button
+        title="Increment"
+        onPress={() => dispatch({ type: "increment" })}
+      />
+      <Button
+        title="Decrement"
+        onPress={() => dispatch({ type: "decrement" })}
+      />
+    </View>
+  );
+};
+
+export default Counter;
+*/
+//* then imported in index.tsx and rendered it on the ui.
+
+//* example 2 of using useReducer.tsx :- TodoWithUseReducer.tsx , like below:-
+/*
+import React, { useReducer, useState } from "react";
+import {
+  Button,
+  FlatList,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+
+// Define the types for the state and actions
+interface Todo {
+  id: string;
+  text: string;
+}
+
+interface State {
+  todos: Todo[];
+}
+
+interface AddTodoAction {
+  type: "ADD_TODO";
+  payload: string;
+}
+
+interface RemoveTodoAction {
+  type: "REMOVE_TODO";
+  payload: string;
+}
+
+type Action = AddTodoAction | RemoveTodoAction;
+
+// Define initial state
+const initialState: State = { todos: [] };
+
+// Define reducer function
+const reducer = (state: State, action: Action): State => {
+  switch (action.type) {
+    case "ADD_TODO":
+      return {
+        todos: [
+          ...state.todos,
+          { id: Date.now().toString(), text: action.payload },
+        ],
+      };
+    case "REMOVE_TODO":
+      return {
+        todos: state.todos.filter((todo) => todo.id !== action.payload),
+      };
+    default:
+      return state;
+  }
+};
+
+const TodoWithUseReducer: React.FC = () => {
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const [inputValue, setInputValue] = useState<string>("");
+
+  const handleAddTodo = () => {
+    if (inputValue.trim()) {
+      dispatch({ type: "ADD_TODO", payload: inputValue });
+      setInputValue("");
+    }
+  };
+
+  const handleRemoveTodo = (id: string) => {
+    dispatch({ type: "REMOVE_TODO", payload: id });
+  };
+
+  return (
+    <View>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter a todo"
+        value={inputValue}
+        onChangeText={setInputValue}
+      />
+
+      <Button title="Add Todo" onPress={handleAddTodo} />
+
+      <FlatList
+        data={state.todos}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.todoItem}>
+            <Text style={styles.todoText}>{item.text}</Text>
+            <TouchableOpacity onPress={() => handleRemoveTodo(item.id)}>
+              <Text style={styles.removeButton}>Remove</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  input: {
+    height: 40,
+    borderColor: "gray",
+    borderWidth: 1,
+    marginBottom: 10,
+    paddingHorizontal: 10,
+  },
+  todoItem: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "#ccc",
+  },
+  todoText: {
+    fontSize: 16,
+  },
+  removeButton: {
+    color: "red",
+  },
+});
+
+export default TodoWithUseReducer;
+*/
+//* then imported in index.tsx and rendered it on the ui.
+
+//! Updatable userProfile component:- see UserProfile.tsx
+/*
+import { useReducer, useState } from "react";
+import {
+  View,
+  Text,
+  TextInput,
+  Button,
+  FlatList,
+  StyleSheet,
+  TouchableOpacity,
+} from "react-native";
+
+// Define the types for the state and actions
+interface Profile {
+  id: string;
+  name: string;
+  age: number;
+}
+
+interface State {
+  profiles: Profile[];
+}
+
+interface AddProfileAction {
+  type: "ADD_PROFILE";
+  payload: { name: string; age: number };
+}
+
+interface RemoveProfileAction {
+  type: "REMOVE_PROFILE";
+  payload: string;
+}
+
+interface UpdateProfileAction {
+  type: "UPDATE_PROFILE";
+  payload: { id: string; name: string; age: number };
+}
+
+type Action = AddProfileAction | RemoveProfileAction | UpdateProfileAction;
+
+// Define initial state
+const initialState: State = { profiles: [] };
+
+// Define reducer function
+const reducer = (state: State, action: Action): State => {
+  switch (action.type) {
+    case "ADD_PROFILE":
+      return {
+        profiles: [
+          ...state.profiles,
+          {
+            id: Date.now().toString(),
+            name: action.payload.name,
+            age: action.payload.age,
+          },
+        ],
+      };
+    case "REMOVE_PROFILE":
+      return {
+        profiles: state.profiles.filter(
+          (profile) => profile.id !== action.payload
+        ),
+      };
+    case "UPDATE_PROFILE":
+      return {
+        profiles: state.profiles.map((profile) =>
+          profile.id === action.payload.id
+            ? { ...profile, name: action.payload.name, age: action.payload.age }
+            : profile
+        ),
+      };
+    default:
+      return state;
+  }
+};
+
+const UserProfileApp: React.FC = () => {
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const [name, setName] = useState<string>("");
+  const [age, setAge] = useState<string>("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  const handleAddProfile = () => {
+    if (name.trim() && age.trim()) {
+      dispatch({
+        type: "ADD_PROFILE",
+        payload: { name, age: parseInt(age, 10) },
+      });
+      setName("");
+      setAge("");
+    }
+  };
+
+  const handleUpdateProfile = (id: string) => {
+    if (name.trim() && age.trim()) {
+      dispatch({
+        type: "UPDATE_PROFILE",
+        payload: { id, name, age: parseInt(age, 10) },
+      });
+      setName("");
+      setAge("");
+      setEditingId(null);
+    }
+  };
+
+  const handleRemoveProfile = (id: string) => {
+    dispatch({ type: "REMOVE_PROFILE", payload: id });
+  };
+
+  return (
+    <View>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter name"
+        value={name}
+        onChangeText={setName}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Enter age"
+        keyboardType="numeric"
+        value={age}
+        onChangeText={setAge}
+      />
+      {editingId ? (
+        <Button
+          title="Update Profile"
+          onPress={() => handleUpdateProfile(editingId)}
+        />
+      ) : (
+        <Button title="Add Profile" onPress={handleAddProfile} />
+      )}
+      <FlatList
+        data={state.profiles}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.profileItem}>
+            <Text style={styles.profileText}>
+              {item.name}, {item.age} years old
+            </Text>
+            <TouchableOpacity
+              onPress={() => {
+                setName(item.name);
+                setAge(item.age.toString());
+                setEditingId(item.id);
+              }}
+            >
+              <Text style={styles.editButton}>Edit</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => handleRemoveProfile(item.id)}>
+              <Text style={styles.removeButton}>Remove</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  input: {
+    height: 40,
+    borderColor: "gray",
+    borderWidth: 1,
+    marginBottom: 10,
+    paddingHorizontal: 10,
+  },
+  profileItem: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "#ccc",
+  },
+  profileText: {
+    fontSize: 16,
+    flex: 1,
+  },
+  editButton: {
+    color: "blue",
+    marginRight: 10,
+  },
+  removeButton: {
+    color: "red",
+  },
+});
+
+export default UserProfileApp;*/

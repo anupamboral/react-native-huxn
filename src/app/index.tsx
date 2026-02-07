@@ -1,8 +1,13 @@
 import React from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import TodoList from "../components/todoList";
-import DataFetching from "../components/DataFectching";
+import Counter from "../components/Counter";
+import TodoWithUseReducer from "../components/TodoWithUseReducer";
+import UserProfileApp from "../components/UserProfile";
+// import RandomUserComponent from "../components/RandomUser";
+// import SeafoodMeals from "../components/SeaFoodMeals";
+// import TodoList from "../components/todoList";
+// import DataFetching from "../components/DataFectching";
 // import ColorPicker from "../components/ColorPicker";
 // import WeatherApp from "../components/Weather";
 // import ToggleButton from "../components/ToggleButton";
@@ -102,7 +107,12 @@ const Index = () => {
         {/* <WeatherApp/> */}
         {/* <ColorPicker/> */}
         {/* <TodoList/> */}
-        <DataFetching/>
+        {/* <DataFetching/> */}
+        {/* <SeafoodMeals/> */}
+        {/* <RandomUserComponent/> */}
+        {/* <Counter/> */}
+        {/* <TodoWithUseReducer/> */}
+        <UserProfileApp/>
       </View>
     </SafeAreaView>
   );
