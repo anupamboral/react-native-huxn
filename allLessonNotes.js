@@ -814,8 +814,6 @@ const styles = StyleSheet.create({
 
 */
 
-
-
 //! Props
 //* To pass data from the parent component to to child component we use props .
 //* Props/properties are arguments passed into components. Props are passed to components via HTML attributes.
@@ -1006,8 +1004,6 @@ const Product = ({
 export default Product;
 */
 
-
-
 //! Conditional rendering
 //* Conditional rendering in react- native works the same way as conditional rendering works in javascript,we can use javascript operators like if , & or ternary to represent the current state and let react native update the Ui to match them.
 
@@ -1118,7 +1114,7 @@ export default WithState;
 
 */
 //* then imported in index.tsx and rendered it on the ui.
- 
+
 //* example 2(updating array):- see UpdateArray.tsx file inside components folder, like below:-
 /*
 import { useState } from "react";
@@ -1866,12 +1862,11 @@ export default RandomUserComponent;
 */
 //* then imported in index.tsx and rendered it on the ui.
 
-
 //! useReducer() hook
 //* useReducer() is a hook that is similar to useState,but it is designed for more complex state objects or state transition that involves multiple sub-values,It allows you to manage state in a functional , immutable way. this hook takes two parameters/arguments first is reducer function ,it tells the compiler how we are going to change our state and second is the initial state.
 //* steps example:-
 
- // The useReducer Hook is the alternative to useState Hook.
+// The useReducer Hook is the alternative to useState Hook.
 // If you find yourself keeping track of multiple pieces of state that rely on complex logic, useReducer may be useful.
 
 // The useReducer Hook returns the current (state) and a (dispatch) method.
@@ -1888,7 +1883,7 @@ export default RandomUserComponent;
 // import { useReducer } from "react";
 
 // const Counter = () => {
-   // 2 👇
+// 2 👇
 //   const [state, dispatch] = useReducer(reducer, initialState);
 
 //   return (
@@ -1902,12 +1897,12 @@ export default RandomUserComponent;
 //   );
 // };
 
- // 3 👇
+// 3 👇
 // const initialState = { count: 0 };
 
- // 4 👇
+// 4 👇
 // const reducer = (state, action) => {
-   // 5 👇
+// 5 👇
 //   switch (action.type) {
 //     case "increment":
 //       return {
@@ -2292,3 +2287,66 @@ const styles = StyleSheet.create({
 });
 
 export default UserProfileApp;*/
+
+//* useContext() hook:-
+//* React context is a way to manage state globally.It can be used together with the useState hook to share state between deeply nested components more easily then with useState alone.
+//*  so first inside src folder we will create an contexts folder inside it we will create UserContexts.tsx file and in this file we will create the context like below:-
+/*
+import { createContext, Dispatch, ReactNode, SetStateAction, useState } from "react";
+
+interface UserContextType {
+  user: string;
+  setUser: Dispatch<SetStateAction<string>>;
+}
+//* creating context and setting initial value to undefined
+const UserContext = createContext<UserContextType | undefined>(undefined);
+
+const UserProvider = ({ children }:{children:ReactNode}) => {
+  const [user, setUser] = useState("Anupam");
+
+  return (
+    <UserContext.Provider value={{ user, setUser }}>
+      {children}
+    </UserContext.Provider>
+  );
+};
+
+export { UserContext, UserProvider };
+*/
+
+//* then go to index.tsc file and in this file we will wrap a file ComponentD.tsx( a file we just created with basic boilerplate) with UserProvider wrapper(if we want to access the context in other file we have to wrap that will also within this UserProvide wrapper). like below:-
+
+/*
+    <UserProvider>
+          <ComponentD/>
+        </UserProvider>
+*/
+
+//* then go to ComponentD file and access the context like below:-
+/*
+import React, { useContext } from "react";
+import { Text, View } from "react-native";
+import { UserContext } from "../contexts/UserContext";
+
+const ComponentD = () => {
+  //* we have pass userContext because from it we are getting the context.(see UseContext.tsx inside contexts folder)
+  const context = useContext(UserContext);
+
+  //* if context is not present , throwing error
+  if (!context) {
+    throw new Error("ComponentD must be used with in a UserProvider");
+  }
+  //* accessing user from context
+  const { user, setUser } = context;
+
+  return (
+    <View>
+      <Text>{ user }</Text>
+    </View>
+  );
+};
+
+export default ComponentD;
+*/
+
+//* 4.20

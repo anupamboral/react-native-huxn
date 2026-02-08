@@ -1,9 +1,11 @@
 import React from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Counter from "../components/Counter";
-import TodoWithUseReducer from "../components/TodoWithUseReducer";
-import UserProfileApp from "../components/UserProfile";
+import RandomNumber from "../components/RandomNumber";
+import { NumberProvider } from "../contexts/RandomNumberContext";
+// import Counter from "../components/Counter";
+// import TodoWithUseReducer from "../components/TodoWithUseReducer";
+// import UserProfileApp from "../components/UserProfile";
 // import RandomUserComponent from "../components/RandomUser";
 // import SeafoodMeals from "../components/SeaFoodMeals";
 // import TodoList from "../components/todoList";
@@ -112,7 +114,15 @@ const Index = () => {
         {/* <RandomUserComponent/> */}
         {/* <Counter/> */}
         {/* <TodoWithUseReducer/> */}
-        <UserProfileApp/>
+        {/* <UserProfileApp/> */}
+
+        {/* <UserProvider>
+          <ComponentD/>
+        </UserProvider> */}
+
+        <NumberProvider>
+          <RandomNumber />
+        </NumberProvider>
       </View>
     </SafeAreaView>
   );
