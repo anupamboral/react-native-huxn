@@ -1,4 +1,4 @@
-import { View, Text, FlatList } from 'react-native'
+import { View, Text, FlatList, StyleSheet } from 'react-native'
 import React, { useContext } from 'react'
 import { RandomNumberContext } from '../contexts/RandomNumberContext'
 

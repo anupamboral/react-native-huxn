@@ -1,12 +1,18 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import { useContext } from "react";
+import { Button } from "react-native";
+import { RandomNumberContext } from "../contexts/RandomNumberContext";
 
 const AddRandomNumber = () => {
-  return (
-    <View>
-      <Text>AddRandomNumber</Text>
-    </View>
-  )
-}
+  const { addNumber } = useContext(RandomNumberContext);
 
-export default AddRandomNumber
+  const handleAddNumber = () => {
+    addNumber({
+      id: String(Date.now()),
+      name: "Number " + Math.floor(Math.random() * 100),
+    });
+  };
+
+  return <Button title="Add Random Number" onPress={handleAddNumber} />;
+};
+
+export default AddRandomNumber;

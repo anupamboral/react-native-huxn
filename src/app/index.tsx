@@ -3,6 +3,9 @@ import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import RandomNumber from "../components/RandomNumber";
 import { NumberProvider } from "../contexts/RandomNumberContext";
+import AddRandomNumber from "../components/AddRandomNumber";
+import WithCustomHook from "../components/withCustomHook";
+import MyForm from "../components/MyForm";
 // import Counter from "../components/Counter";
 // import TodoWithUseReducer from "../components/TodoWithUseReducer";
 // import UserProfileApp from "../components/UserProfile";
@@ -120,9 +123,12 @@ const Index = () => {
           <ComponentD/>
         </UserProvider> */}
 
-        <NumberProvider>
+        {/* <NumberProvider>
           <RandomNumber />
-        </NumberProvider>
+          <AddRandomNumber/>
+        </NumberProvider> */}
+        {/* <WithCustomHook/> */}
+        <MyForm/>
       </View>
     </SafeAreaView>
   );

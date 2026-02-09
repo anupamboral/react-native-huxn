@@ -2349,4 +2349,225 @@ const ComponentD = () => {
 export default ComponentD;
 */
 
-//* 4.20
+//* Another example : adding a random number
+//* in RandomNumberContext.tsx file inside  contexts folder
+/*
+import React, { createContext, ReactNode, useState } from "react";
+
+interface RandomNumberContextType {
+  num: number[];
+  addNumber: (n: number) => void;
+}
+
+interface NumberProviderProps {
+  children: ReactNode;
+}
+
+const RandomNumberContext = createContext<RandomNumberContextType | undefined>(
+  undefined,
+);
+
+const NumberProvider: React.FC<NumberProviderProps> = ({ children }) => {
+  const [num, setNum] = useState([]);
+
+  const addNumber = (n: number) => {
+    setNum((prevNum) => [...prevNum, n]);
+  };
+
+  return (
+    <RandomNumberContext.Provider value={{ num, addNumber }}>
+      {children}
+    </RandomNumberContext.Provider>
+  );
+};
+
+export {RandomNumberContext, NumberProvider}
+*/
+
+//* in index.tsx inside app folder
+/* 
+        <NumberProvider>
+          <RandomNumber />
+          <AddRandomNumber/>
+        </NumberProvider>
+*/
+
+//* in RandomNumber.tsx inside components folder
+/*
+import { View, Text, FlatList, StyleSheet } from 'react-native'
+import React, { useContext } from 'react'
+import { RandomNumberContext } from '../contexts/RandomNumberContext'
+
+const RandomNumber = () => {
+  const {num}=useContext(RandomNumberContext)
+  return (
+    <View>
+      <Text style={styles.header}>Numbers List</Text>
+      <FlatList data={num} keyExtractor={(item) => item.id} renderItem={({ item }) => <Text style={styles.item}>{ item.name}</Text>} />
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 16,
+  },
+  header: {
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 16,
+  },
+  item: {
+    fontSize: 18,
+    marginVertical: 8,
+  },
+});
+export default RandomNumber
+*/
+//* in AddRandomNumber.tsx inside components folder
+/* 
+import { useContext } from "react";
+import { Button } from "react-native";
+import { RandomNumberContext } from "../contexts/RandomNumberContext";
+
+const AddRandomNumber = () => {
+  const { addNumber } = useContext(RandomNumberContext);
+
+  const handleAddNumber = () => {
+    addNumber({
+      id: String(Date.now()),
+      name: "Number " + Math.floor(Math.random() * 100),
+    });
+  };
+
+  return <Button title="Add Random Number" onPress={handleAddNumber} />;
+};
+
+export default AddRandomNumber;
+
+*/
+
+//! creating custom hook to fetch data
+//* inside src folder we created a hooks folder and inside hooks folder we created useFetch.ts file in this hook we will write the hook to fetch data like below:-
+/*
+import { useState, useEffect } from "react";
+
+const useFetch = (url: string) => {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    fetch(url)
+      .then((res) => res.json())
+      .then((data) => setData(data));
+  }, [url]);
+
+  return [data];
+};
+
+export default useFetch;
+*/
+
+//* then inside components folder we will create a withCustom.tsx file and here we will use this useFetch custom hook to fetch data and render it on the ui.like below:-
+/*
+import useFetch from "../hooks/useFetch";
+import { Text, FlatList } from "react-native";
+
+const WithCustomHook = () => {
+  //* using our custom hook 👇
+*  const [data] = useFetch("https://jsonplaceholder.typicode.com/todos");
+
+  return (
+    <FlatList
+      data={data}
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={({ item }) => <Text>{item.title}</Text>}
+    />
+  );
+};
+
+export default WithCustomHook;
+*/
+
+//* another example of using custom hook for form input
+//* useFormInput.tsx inside hooks folder
+/*
+import { useState } from "react";
+
+const useFormInput = (initialValue = "") => {
+  const [value, setValue] = useState(initialValue);
+
+  const handleChange = (text:any) => {
+    setValue(text);
+  };
+
+  return {
+    value,
+    onChange: handleChange,
+  };
+};
+
+export default useFormInput;
+*/
+
+//* inside MyForm.tsx inside components folder
+/*
+import { View, TextInput, Text, Button, StyleSheet } from "react-native";
+import useFormInput from "../hooks/useFormInput";
+
+const MyForm = () => {
+  const nameInput = useFormInput("");
+  const emailInput = useFormInput("");
+
+  const handleSubmit = () => {
+    console.log("Name:", nameInput.value);
+    console.log("Email:", emailInput.value);
+
+    console.warn("Name:", nameInput.value);
+    console.warn("Email:", emailInput.value);
+  };
+
+  return (
+    <View>
+      <Text style={styles.label}>Name:</Text>
+      <TextInput
+        style={styles.input}
+        value={nameInput.value}
+        onChangeText={nameInput.onChange}
+        placeholder="Enter your name"
+      />
+      <Text style={styles.label}>Email:</Text>
+      <TextInput
+        style={styles.input}
+        value={emailInput.value}
+        onChangeText={emailInput.onChange}
+        placeholder="Enter your email"
+        keyboardType="email-address"
+      />
+      <Button title="Submit" onPress={handleSubmit} />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  label: {
+    fontSize: 18,
+    marginBottom: 8,
+  },
+  input: {
+    height: 40,
+    borderColor: "#ccc",
+    borderWidth: 1,
+    marginBottom: 16,
+    paddingHorizontal: 8,
+  },
+});
+
+export default MyForm;
+*/
+
+//* then imported in index.tsx and rendered it on the ui.
+
+//* after huxn showed how to use tailwind css with react native using native wind , and expo router and zustand , to see how these things works watch from 4h 34 m .
